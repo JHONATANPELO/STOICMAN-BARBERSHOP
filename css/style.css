@@ -1,0 +1,674 @@
+/* css/style.css - tema blanco/negro, transiciones suaves */
+:root {
+  --bg: #fff;
+  --fg: #000;
+  --muted: #777;
+  --card: #111;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: "Inter", Arial, sans-serif;
+  background:#fff;
+  color:var(--fg);
+  -webkit-font-smoothing:antialiased;
+}
+
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:1rem;
+}
+
+.site-header{
+  border-bottom:1px solid #eee;
+  padding:.8rem 0;
+  background:#fff;
+}
+.brand{display:flex;
+  align-items:center;
+  gap:.75rem;
+}
+.logo{width:48px;
+  height:48px;
+  object-fit:cover;
+  border-radius:8px;
+}
+.site-title{
+  margin:0;
+  font-size:1.25rem;
+}
+
+.main-nav{
+  display:flex;
+  gap:.6rem;
+  align-items:center;
+  float:right;
+}
+.main-nav a{
+  color:var(--fg);
+  text-decoration:none;
+  padding:.4rem .6rem;
+  border-radius:8px;
+  transition:all .18s ease;
+  border:1px solid transparent;
+}
+.main-nav a:hover{
+  background:#000;
+  color:#fff;
+  border-color:#000;
+  transform:translateY(-2px);
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* ocupa toda la altura visible */
+  background-image: url("../img/imgIndexStoicman.png");
+  background-size: cover;       /* hace que la imagen cubra todo el espacio */
+  background-position: center;  /* centra la imagen */
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* oscurece la imagen para resaltar el texto */
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+}
+
+.hero-text h2 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: inline-block;
+  background:  #e0a800;
+  color: white;
+  padding: 10px 20px;
+  margin: 0 10px;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background:  #e0a800;
+}
+
+
+.form-container{
+  max-width:420px;
+  margin:40px auto;
+  background:#000;
+  color:#fff;
+  padding:28px;
+  border-radius:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+.form-container h2{
+  margin-top:0;
+}
+input[type="text"], input[type="email"], input[type="password"], input[type="date"], input[type="time"]{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #333;
+  background:white;
+  color:#000;
+  margin:10px 0;
+  transition:box-shadow .12s ease, transform .08s ease;
+}
+input:focus{outline:none;
+  box-shadow:0 8px 24px rgba(0,0,0,0.15);
+  transform:translateY(-2px);
+}
+
+button, .btn{
+  display:inline-block;
+  padding:10px 16px;
+  border-radius:8px;
+  border:2px solid #000;
+  background:#000;
+  color:#fff;
+  text-decoration:none;
+  cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+button:hover, .btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 30px rgba(0,0,0,0.12);
+}
+
+table{
+  width:95%;
+  margin:20px auto;
+  border-collapse:collapse;
+  background:#fff;
+}
+table th, table td{
+  padding:10px;
+  border:1px solid #eee;
+  text-align:left;
+}
+.table-actions a{
+  margin-right:6px;
+  padding:6px 8px;
+  border-radius:6px;
+  text-decoration:none;
+  color:#fff;
+}
+.btn-edit{
+  background:#000;
+}
+.btn-delete{
+  background:#a00;
+}
+
+.site-footer{
+  padding:1rem 0;
+  text-align:center;
+  border-top:1px solid #eee;
+  margin-top:2rem;
+  color:var(--muted);
+}
+
+/* responsive */
+@media (max-width:800px){
+  .hero{flex-direction:column;}
+  .main-nav{float:none;justify-content:center;}
+}
+/* ==== HEADER GENERAL ==== */
+.main-header {
+  background-color: #000;
+  color: #fff;
+  width: 100%;
+  padding: 12px 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ==== LOGO ==== */
+.logo-area {
+  display: flex;
+  align-items: center;
+}
+
+.logo-img {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ==== MENÚ DE NAVEGACIÓN ==== */
+.nav-menu ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+  color: #e0a800;
+}
+
+.logout {
+  color: #ff5b5b;
+  font-weight: bold;
+}
+
+.logout:hover {
+  color: #ff2a2a;
+}
+
+/* ==== RESPONSIVE ==== */
+@media (max-width: 768px) {
+  .header-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-menu ul {
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .nav-menu a {
+    display: block;
+    width: 100%;
+  }
+}
+/* --- Header --- */
+header {
+  background-color: #000;
+  color: #fff;
+  width: 100%;
+  padding: 10px 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.navbar .logo img {
+  height: 45px;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.navbar ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.navbar ul li a:hover {
+  color: #c59d5f;
+}
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 2rem auto;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+button, .btn-edit, .btn-delete {
+  padding: 6px 12px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 4px;
+  color: white;
+}
+
+.btn-edit {
+  background-color: #007bff;
+}
+
+.btn-delete {
+  background-color: #dc3545;
+}
+
+button {
+  background-color: #b6c4b9;
+  color: white;
+}
+button:hover {
+  background-color: #c59d5f;
+}
+.mensaje {
+  color: green;
+  font-weight: bold;
+}
+
+.error {
+  color: red;
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #000;
+  color: #fff;
+}
+/* ===== SERVICIOS ===== */
+.titulo-servicios {
+  justify-content: center;
+}
+/* CONTENEDOR GRID DE SERVICIOS */
+.servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* máximo 4 por fila */
+    gap: 25px;
+    padding: 20px 0;
+}
+
+/* TARJETAS DE SERVICIO */
+.servicio-card {
+   background: #e6e6e6;               /* Fondo gris */
+    border-radius: 12px;               /* Bordes redondeados */
+    border: 2px solid #ccc;            /* Borde visible */
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transition: background 0.3s ease, transform 0.2s ease, border-color 0.3s ease;
+}
+
+.servicio-card:hover {
+    background: #ffeb3b;               /* Amarillo */
+    border-color: #d4c200;             /* Borde amarillo oscuro */
+    transform: translateY(-4px);
+}
+
+/* IMAGEN DEL SERVICIO */
+.servicio-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+/* NOMBRE DEL SERVICIO */
+.servicio-card h3 {
+    font-size: 20px;
+    margin: 10px 0 5px;
+}
+
+/* PRECIO */
+.servicio-card .precio {
+    font-size: 18px;
+    color: #444;
+    font-weight: bold;
+}
+
+/* -------------- BREAKPOINTS RESPONSIVE -------------- */
+
+/* PANTALLAS MEDIANAS (Laptops pequeñas) → 3 columnas */
+@media (max-width: 1200px) {
+    .servicios-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* TABLETS → 2 columnas */
+@media (max-width: 768px) {
+    .servicios-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* CELULARES → 1 columna */
+@media (max-width: 480px) {
+    .servicios-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+/* ===== GRID - tarjetas uniformes (máx 4 por fila) ===== */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 por fila en pantallas grandes */
+    gap: 20px;
+    padding: 30px;
+    justify-items: center;
+}
+
+/* TARJETA CUADRADA */
+.card {
+    background-color: #f0f0f0;   /* fondo gris */
+    border: 2px solid #ccc;      /* borde definido */
+    border-radius: 15px;         /* bordes redondeados */
+    width: 250px;
+    height: 250px;               /* tarjeta cuadrada */
+    box-sizing: border-box;
+    transition: background 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Hover: amarillo y ligero levantamiento */
+.card:hover {
+    background-color: #ffeb3b;
+    border-color: #d4c200;
+    transform: translateY(-6px);
+    cursor: pointer;
+}
+
+/* Contenedor de la imagen dentro de la tarjeta */
+.card-media {
+    flex: 0 0 140px; /* altura fija para la zona de imagen */
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Imagen ajustada sin deformar */
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Cuerpo con texto */
+.card-body {
+    padding: 10px 12px;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.card-body h3 {
+    margin: 6px 0 4px;
+    font-size: 16px;
+    color: #222;
+}
+
+.card-desc {
+    font-size: 13px;
+    color: #555;
+    margin: 0;
+    line-height: 1.2;
+    min-height: 30px; /* ayuda a homogenizar el alto de texto */
+}
+
+/* Precio */
+.precio {
+    margin-top: 6px;
+    font-weight: 700;
+    color: #333;
+}
+
+/* Mensaje cuando no hay servicios */
+.no-servicios {
+    text-align: center;
+    grid-column: 1 / -1;
+    font-size: 18px;
+    color: #666;
+}
+
+/* ------------------ RESPONSIVE ------------------ */
+/* 3 columnas */
+@media (max-width: 1200px) {
+    .card-container { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* 2 columnas */
+@media (max-width: 900px) {
+    .card-container { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* 1 columna */
+@media (max-width: 480px) {
+    .card-container { grid-template-columns: repeat(1, 1fr); }
+    .card { width: 90%; height: auto; } /* en móvil dejamos altura automática para mejor lectura */
+    .card-media { flex: 0 0 180px; } /* imagen más alta en móvil */
+}
+/* ===================== */
+/*   ESTILOS SERVICIOS   */
+/* ===================== */
+
+.titulo-seccion {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 28px;
+}
+
+/* GRID RESPONSIVO */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* TARJETA */
+.card {
+    background: #e5e5e5;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    transition: background 0.3s ease, transform 0.25s ease;
+    box-shadow: 0px 3px 6px rgba(0,0,0,0.15);
+}
+
+.card:hover {
+    background: #f0c400; /* amarillo */
+    transform: translateY(-4px);
+}
+
+/* IMAGEN */
+.card-media {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* CUERPO */
+.card-body {
+    padding: 15px;
+}
+
+.card-desc {
+    font-size: 14px;
+    min-height: 40px;
+    color: #333;
+}
+
+.precio {
+    font-weight: bold;
+    font-size: 17px;
+    margin-top: 10px;
+}
+
+/* BOTÓN RESERVAR */
+.btn-reservar {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: black;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    text-decoration: none;
+}
+
+.card:hover .btn-reservar {
+    opacity: 1;
+    visibility: visible;
+}
+.reserva-preview {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    background: #eee;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.reserva-preview img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.btn-volver {
+    margin-top: 15px;
+    display: inline-block;
+    text-decoration: none;
+    background: #555;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+}
+
+.btn-volver:hover {
+    background: #333;
+}
+
